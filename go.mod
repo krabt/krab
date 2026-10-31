@@ -1,6 +1,6 @@
 module github.com/krabt/krab
 
-go 1.27
+go 1.27.3
 
 require (
 	github.com/ghodss/yaml v1.0.1-0.20220118164431-d8423dcdf344
