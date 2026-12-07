@@ -78,7 +78,7 @@ func (s *Store) ReplaceWhere(drop func(Server) bool, added []Server) ([]Server, 
 	}
 	for i := range added {
 		if added[i].ID == "" {
-			added[i].ID = uuid.NewString()
+			added[i].ID = uuid.NewV7().String()
 		}
 	}
 	if err := s.writeAll(append(kept, added...)); err != nil {
