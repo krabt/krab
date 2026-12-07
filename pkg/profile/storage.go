@@ -5,7 +5,8 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/google/uuid"
+	"uuid"
+
 	"github.com/krabt/krab/internal/database"
 )
 
@@ -49,7 +50,7 @@ func (s *Store) Add(server Server) (Server, error) {
 	}
 
 	if server.ID == "" {
-		server.ID = uuid.NewString()
+		server.ID = uuid.NewV7().String()
 	}
 	servers = append(servers, server)
 	if err := s.writeAll(servers); err != nil {

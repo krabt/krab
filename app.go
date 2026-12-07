@@ -16,7 +16,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/google/uuid"
+	"uuid"
 
 	"github.com/krabt/krab/internal/database"
 	"github.com/krabt/krab/internal/system"
@@ -176,7 +176,7 @@ func (a *App) AddProfileFromLink(link string) (profile.Server, error) {
 // at least one server was added, even if some entries in the
 // subscription couldn't be parsed.
 func (a *App) AddSubscription(subURL string) ([]profile.Server, error) {
-	return a.importSubscription(subURL, uuid.NewString())
+	return a.importSubscription(subURL, uuid.NewV7().String())
 }
 
 // RefreshSubscription re-fetches the subscription that a given server
