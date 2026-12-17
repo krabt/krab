@@ -525,6 +525,17 @@ export default function App() {
     SaveGeoSettings(next).catch(() => { })
   }
 
+  async function handleSaveGeoSettings(settings) {
+    const previous = persistedSettings.current
+    persistedSettings.current = settings
+    try {
+      await SaveGeoSettings(settings)
+    } catch (error) {
+      if (persistedSettings.current === settings) persistedSettings.current = previous
+      throw error
+    }
+  }
+
   useEffect(() => {
     document.documentElement.setAttribute('dir', getDir(lang))
     document.documentElement.setAttribute('data-lang', lang)
@@ -1438,7 +1449,7 @@ export default function App() {
         ) : page === 'outbound' ? (
           <OutboundSettingsView lang={lang} t={t} loadSettings={OutboundSettings} saveRule={handleSaveOutboundRule} deleteRule={handleDeleteOutboundRule} />
         ) : page === 'proxy-settings' ? (
-          <ProxySettingsView lang={lang} t={t} version={version} onOpenAbout={() => setAboutOpen(true)} config={proxyConfig} onConfigChange={setProxyConfig} saveProxyConfig={handleSaveProxyConfig} autoSetProxyOnConnect={autoSetProxyOnConnect} onAutoSetProxyOnConnectChange={handleAutoSetProxyOnConnectChange} loadGeoSettings={GeoSettings} saveGeoSettings={SaveGeoSettings} updateGeoData={UpdateGeoData} loadAutoStart={AutoStartEnabled} setAutoStart={SetAutoStart} />
+          <ProxySettingsView lang={lang} t={t} version={version} onOpenAbout={() => setAboutOpen(true)} config={proxyConfig} onConfigChange={setProxyConfig} saveProxyConfig={handleSaveProxyConfig} autoSetProxyOnConnect={autoSetProxyOnConnect} onAutoSetProxyOnConnectChange={handleAutoSetProxyOnConnectChange} loadGeoSettings={GeoSettings} saveGeoSettings={handleSaveGeoSettings} updateGeoData={UpdateGeoData} loadAutoStart={AutoStartEnabled} setAutoStart={SetAutoStart} />
         ) : <>
           {/* Server list */}
           <section className="server-pane w-[300px] border-r border-[var(--border)] flex flex-col shrink-0">
