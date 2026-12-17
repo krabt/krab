@@ -42,6 +42,12 @@ export default function ProxySettingsView({ lang, t, version, onOpenAbout, confi
 
   const update = (key, value) => onConfigChange((current) => ({ ...current, [key]: value }))
 
+  async function reloadGeoSettings() {
+    const saved = await loadGeoSettings()
+    if (!saved) throw new Error(t('failedReloadSettings'))
+    return { ...defaultXraySettings, ...saved }
+  }
+
   async function saveProxy() {
     setBusy('proxy'); setProxyMessage('')
     try {
@@ -57,6 +63,8 @@ export default function ProxySettingsView({ lang, t, version, onOpenAbout, confi
     try {
       const current = await loadGeoSettings()
       await saveGeoSettings({ ...current, enabled: geo.enabled, assetDir: geo.assetDir, useGHProxy: geo.useGHProxy })
+      const saved = await reloadGeoSettings()
+      setGeo((value) => ({ ...value, enabled: saved.enabled, assetDir: saved.assetDir, useGHProxy: saved.useGHProxy }))
       setMessage(t('geoSettingsSaved'))
     }
     catch (error) { setMessage(error?.message || String(error)) }
@@ -69,6 +77,8 @@ export default function ProxySettingsView({ lang, t, version, onOpenAbout, confi
       const current = await loadGeoSettings()
       await saveGeoSettings({ ...current, assetDir: geo.assetDir, useGHProxy: geo.useGHProxy })
       await updateGeoData(geo.assetDir, geo.useGHProxy)
+      const saved = await reloadGeoSettings()
+      setGeo((value) => ({ ...value, assetDir: saved.assetDir, useGHProxy: saved.useGHProxy }))
       setMessage(t('geoDataUpdated'))
     }
     catch (error) { setMessage(error?.message || String(error)) }
@@ -80,6 +90,10 @@ export default function ProxySettingsView({ lang, t, version, onOpenAbout, confi
     try {
       const current = await loadGeoSettings()
       await saveGeoSettings({ ...current, logLevel: geo.logLevel, dnsHosts: parseHosts(dnsHosts), dnsServers: parseLines(dnsServers) })
+      const saved = await reloadGeoSettings()
+      setGeo((value) => ({ ...value, logLevel: saved.logLevel, dnsHosts: saved.dnsHosts, dnsServers: saved.dnsServers }))
+      setDNSHosts(formatHosts(saved.dnsHosts))
+      setDNSServers(lines(saved.dnsServers))
       setMessage(t('xraySettingsSaved'))
     }
     catch (error) { setMessage(error?.message || String(error)) }
