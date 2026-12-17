@@ -3,6 +3,7 @@ package tray
 
 import (
 	"fmt"
+	"runtime"
 	"sync"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
@@ -80,7 +81,12 @@ func SetupSystemTray(app *application.App, iconPNG []byte, servers []ServerChoic
 	systemTray = app.SystemTray.New()
 	systemTray.SetIcon(iconPNG)
 	systemTray.SetMenu(menu)
-	systemTray.OnClick(onShow)
+	systemTray.OnRightClick(systemTray.OpenMenu)
+	if runtime.GOOS == "darwin" {
+		systemTray.OnDoubleClick(systemTray.OpenMenu)
+	} else {
+		systemTray.OnClick(onShow)
+	}
 	SetSelectedServer(initialServerID)
 	mu.Lock()
 	refreshTooltipLocked()
