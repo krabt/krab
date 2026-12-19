@@ -4,6 +4,12 @@ All notable changes to Krab are documented here. Versions correspond to
 [GitHub Releases](https://github.com/krabt/krab/releases).
 
 
+## 🚀 v0.19.5 — Allow plaintext VLESS
+
+- Allow VLESS connections without TLS or encryption to public server addresses. Traffic is
+  unencrypted and can be read or modified in transit.
+
+
 ## 🚀 v0.19.4 — Traffic statistics and macOS fixes
 
 - View real-time speed history for up to five hours and daily traffic for up to six months.
