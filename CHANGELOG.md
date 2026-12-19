@@ -4,6 +4,17 @@ All notable changes to Krab are documented here. Versions correspond to
 [GitHub Releases](https://github.com/krabt/krab/releases).
 
 
+## 🚀 v0.19.4 — Traffic statistics and macOS fixes
+
+- View real-time speed history for up to five hours and daily traffic for up to six months.
+- Optimize long-range speed charts while preserving traffic peaks.
+- Update Xray dependencies and use time-ordered UUIDv7 IDs for new profiles.
+- GeoData and DNS settings now reload after saving, and report errors if reloading fails.
+- On macOS, right-click or double-click the tray icon to open its menu.
+- Fix ARM64 macOS release builds with a supported runner; update GitHub Actions to
+  Node.js 24-compatible versions.
+
+
 ## 🚀 v0.19.1 — Add traffic stats
 - **Traffic dashboard**: inbound && outbound
 
