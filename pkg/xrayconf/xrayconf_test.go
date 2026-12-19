@@ -137,6 +137,27 @@ func TestVLESSEncryption(t *testing.T) {
 	}
 }
 
+func TestVLESSPlaintextPublicTarget(t *testing.T) {
+	s := profile.Server{
+		Protocol: "vless",
+		Address:  "example.com",
+		Port:     443,
+		UUID:     "b831381d-6324-4d53-ad4f-8cda48b30811",
+		Extra:    map[string]string{},
+	}
+	cfg, err := Build(s, Options{SOCKSPort: 1080})
+	if err != nil {
+		t.Fatal(err)
+	}
+	config, err := serial.LoadJSONConfig(bytes.NewReader(cfg))
+	if err != nil {
+		t.Fatalf("xray rejected plaintext VLESS config: %v\n%s", err, cfg)
+	}
+	if _, err := core.New(config); err != nil {
+		t.Fatalf("core.New: %v\n%s", err, cfg)
+	}
+}
+
 func TestHysteria2Outbound(t *testing.T) {
 	s := profile.Server{Protocol: "hysteria2", Address: "example.com", Port: 443, Password: "pw",
 		Extra: map[string]string{"obfs": "salamander", "obfs-password": "x", "mport": "20000-30000"}}
